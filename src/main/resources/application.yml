@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: asak
+  profiles:
+    default: local
+  jpa:
+    # 테이블은 Flyway(db/migration)로만 바꾸고, Hibernate는 엔티티와 맞는지 검사만 한다
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    validate-migration-naming: true
+
+# API 문서는 local·dev에서만 켠다
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+# 프론트 배포 주소가 정해지면 쉼표로 이어서 추가한다
+app:
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:5173

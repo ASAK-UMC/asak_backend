@@ -1,0 +1,31 @@
+name: PR label
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      BRANCH: ${{ github.head_ref }}
+
+    steps:
+      - name: 브랜치 이름으로 라벨 붙이기
+        run: |
+          case "$BRANCH" in
+            feat/*)    name="✨ feat";    color="A2EEEF" ;;
+            hotfix/*)  name="🐛 hotfix";  color="D73A4A" ;;
+            release/*) name="🚀 release"; color="C2E0C6" ;;
+            *) exit 0 ;;
+          esac
+          gh label create "$name" --color "$color" --force
+          gh api --silent "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$name"

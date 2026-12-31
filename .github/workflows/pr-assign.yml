@@ -1,0 +1,33 @@
+name: PR assign
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  assign:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
+      DRAFT: ${{ github.event.pull_request.draft }}
+      # 팀원 GitHub 아이디를 띄어쓰기로 구분해 적는다. 비워 두면 담당자만 지정된다
+      TEAM: ""
+
+    steps:
+      - name: 작성자를 담당자로, 나머지 팀원을 리뷰어로 지정
+        run: |
+          gh api --silent "repos/$GH_REPO/issues/$PR/assignees" -f "assignees[]=$AUTHOR"
+          [ "$DRAFT" = "true" ] && exit 0
+          for member in $TEAM; do
+            [ "${member,,}" = "${AUTHOR,,}" ] && continue
+            gh api --silent "repos/$GH_REPO/pulls/$PR/requested_reviewers" -f "reviewers[]=$member" \
+              || echo "::warning::$member 님을 리뷰어로 지정하지 못했습니다. 아이디와 레포 초대 여부를 확인하세요."
+          done

@@ -1,0 +1,12 @@
+# 기본 테스트는 DB 설치 없이 H2로 돌린다. 마이그레이션은 MigrationTest가 PostgreSQL에서 확인한다
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false

@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  web:
+    resources:
+      # Swagger UI 정적 파일이 노출되지 않도록 정적 리소스 제공을 끈다
+      add-mappings: false
+
+server:
+  forward-headers-strategy: native
