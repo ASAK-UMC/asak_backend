@@ -36,7 +36,7 @@
 | Migration | Flyway |
 | ORM | Spring Data JPA |
 | API Docs | springdoc-openapi (Swagger UI) |
-| Infra / CI-CD | GCP(예정), Docker, GitHub Actions |
+| Infra / CI-CD | GCP(예정), GitHub Actions |
 
 <br/>
 
@@ -59,17 +59,13 @@
 
 ## **💻 로컬 실행**
 
-준비물: JDK 21, Docker Desktop
+준비물: JDK 21, PostgreSQL 17
 
-1. `.env.example`을 복사해 `.env`를 만들고 `DB_PASSWORD`를 정합니다.
-2. PostgreSQL을 켭니다. 5432 포트를 이미 쓰고 있으면 `.env`의 `DB_PORT`를 5433 등으로 바꿔 주세요.
-   ```
-   docker compose up -d
-   ```
+1. pgAdmin에서 `asak` DB를 만듭니다. (Databases 우클릭 → Create → Database)
+2. `.env.example`을 복사해 `.env`를 만들고, `DB_PASSWORD`에 PostgreSQL을 설치할 때 정한 비밀번호를 적습니다. 포트를 바꿔 설치했으면 `DB_PORT`도 맞춰 주세요.
 3. IntelliJ에서 `AsakApplication`을 실행합니다. `.env`는 자동으로 읽습니다.
 4. http://localhost:8080/swagger-ui/index.html 이 열리면 끝입니다.
 
-직접 설치한 PostgreSQL을 쓰려면 `CREATE DATABASE asak;`를 실행하고 3번부터 진행하세요. <br/>
 테이블을 바꿀 때는 [마이그레이션 규칙](src/main/resources/db/migration/README.md)을 먼저 읽어 주세요. <br/>
 빌드와 테스트는 `./gradlew clean build`로 하고, DB 설치 없이 돌아갑니다.
 
