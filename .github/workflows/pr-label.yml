@@ -16,16 +16,29 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
-      BRANCH: ${{ github.head_ref }}
+      TITLE: ${{ github.event.pull_request.title }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
 
     steps:
-      - name: 브랜치 이름으로 라벨 붙이기
+      - name: PR 제목의 유형과 작성자로 라벨 붙이기
         run: |
-          case "$BRANCH" in
-            feat/*)    name="✨ feat";    color="A2EEEF" ;;
-            hotfix/*)  name="🐛 hotfix";  color="D73A4A" ;;
-            release/*) name="🚀 release"; color="C2E0C6" ;;
-            *) exit 0 ;;
+          labels=()
+
+          case "${TITLE^^}" in
+            "[FEAT/"*|"[ADD/"*)     labels+=("✨ FEAT") ;;
+            "[FIX/"*|"[HOTFIX/"*)   labels+=("🐛 FIX") ;;
+            "[MOD/"*|"[REFACTOR/"*) labels+=("♻️ REFACTOR") ;;
+            "[CHORE/"*|"[DEL/"*|"[MOVE/"*|"[RENAME/"*) labels+=("🧹 CHORE") ;;
+            "[DOCS/"*)              labels+=("📝 DOCS") ;;
+            *) echo "::warning::PR 제목을 [유형/#이슈번호] 작업 내용 형식으로 적어 주세요." ;;
           esac
-          gh label create "$name" --color "$color" --force
-          gh api --silent "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$name"
+
+          case "${AUTHOR,,}" in
+            seunghee0321) labels+=("승희🥗") ;;
+            seohyeons2)   labels+=("서현🥗") ;;
+            minseongid)   labels+=("민성🥗") ;;
+          esac
+
+          for label in "${labels[@]}"; do
+            gh api --silent "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$label"
+          done

@@ -1,0 +1,30 @@
+name: Sync labels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+    paths:
+      - .github/workflows/sync-labels.yml
+
+permissions:
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+
+    steps:
+      - name: 라벨을 만들거나 고치기
+        run: |
+          gh label create "✨ FEAT" --color 008672 --description "새로운 기능" --force
+          gh label create "🐛 FIX" --color 6C3447 --description "버그 수정" --force
+          gh label create "🧹 CHORE" --color E4E669 --description "기타 유지보수" --force
+          gh label create "📝 DOCS" --color A36E8C --description "문서 작업" --force
+          gh label create "♻️ REFACTOR" --color 712A42 --description "리팩터링" --force
+          gh label create "승희🥗" --color 0052CC --description "강승희 담당" --force
+          gh label create "서현🥗" --color 0052CC --description "김서현 담당" --force
+          gh label create "민성🥗" --color 0052CC --description "김민성 담당" --force

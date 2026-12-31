@@ -15,23 +15,23 @@ description: 이 프로젝트의 Git 컨벤션을 적용하는 스킬. 커밋 �
 
 | 작업 | 규칙 |
 |---|---|
-| 커밋 | `<type>: <subject> (#이슈번호)` 싱글 라인 |
-| 브랜치 생성 | `feat/#{이슈번호}/{기능명}`, `hotfix/#{이슈번호}/{버그명}`, `release/{버전}` |
-| 이슈 | 제목 `[Type] 작업 내용`, `.github/ISSUE_TEMPLATE` 사용 |
-| PR | 제목 `[Type] 작업 내용 (#이슈번호)`, `.github/pull_request_template.md` 모든 항목 작성 |
+| 커밋 | `[유형/#이슈번호] 작업 내용`, 유형은 소문자 |
+| 브랜치 생성 | `{유형}/#{이슈번호}-{작업내용}`, 소문자와 `_` 사용 |
+| 이슈 | 제목 `[유형] 작업 내용`(유형은 대문자), `.github/ISSUE_TEMPLATE` 사용 |
+| PR | 제목 `[유형/#이슈번호] 작업 내용`(유형은 대문자), `.github/pull_request_template.md` 모든 항목 작성 |
 
 ## Step 3 — 자가 검증
 
 **커밋**
-- [ ] type이 목록(feat/fix/docs/refactor/perf/test/build/ci/chore/revert)에 있는가
-- [ ] subject가 50자 이내·마침표 없음·명령문인가
-- [ ] 싱글 라인이고 `Co-Authored-By` 등 트레일러가 없는가
-- [ ] 한 커밋이 하나의 type으로 설명되는가 (두 type이 필요하면 쪼갠다)
+- [ ] 유형이 목록(feat/mod/add/chore/del/fix/hotfix/merge/move/rename/refactor/docs)에 있는가
+- [ ] 이슈 번호가 있고, 제목이 짧고, 마침표가 없는가
+- [ ] `Co-Authored-By` 등 트레일러가 없는가
+- [ ] 한 커밋이 하나의 유형으로 설명되는가 (두 유형이 필요하면 쪼갠다)
 - [ ] 각 커밋 시점에 `./gradlew clean build`가 통과하는가
 
 **브랜치·PR**
 - [ ] 작업 전 `git pull`을 했는가
 - [ ] 브랜치명이 허용 패턴이고 소문자인가
-- [ ] `feat` 브랜치의 PR 대상이 `develop`인가 (`main` 직접 머지 금지)
+- [ ] PR 대상이 `develop`인가
 - [ ] PR 하나가 기능 하나만 다루는가
 - [ ] PR 본문에 `closes #이슈번호`가 있는가

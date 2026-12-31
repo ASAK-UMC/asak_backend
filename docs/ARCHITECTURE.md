@@ -130,7 +130,8 @@ Swagger는 `local`·`dev`에서만 열린다.
 |---|---|---|
 | `ci.yml` | `main`·`develop` 대상 PR | `./gradlew clean build` (test 프로파일), PostgreSQL에 마이그레이션 적용 확인 |
 | `pr-assign.yml` | PR 열기 | 담당자·리뷰어 자동 지정 (`TEAM`에 아이디 입력) |
-| `pr-label.yml` | PR 열기 | 브랜치 이름으로 라벨 지정 |
+| `pr-label.yml` | PR 열기 | PR 제목의 유형과 작성자로 라벨 지정 |
+| `sync-labels.yml` | 이 파일이 `develop`에 반영될 때, 수동 실행 | 라벨 목록 만들기·수정 |
 
 배포(CD)는 서버와 배포 방식을 정한 뒤 추가한다.
 

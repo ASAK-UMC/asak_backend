@@ -1,7 +1,7 @@
 ---
 name: 기능 개발
 about: 새로운 기능을 추가합니다
-title: "[Feat] "
+title: "[FEAT] "
 ---
 
 ## 개요
