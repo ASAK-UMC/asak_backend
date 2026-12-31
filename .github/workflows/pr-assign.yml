@@ -19,7 +19,7 @@ jobs:
       AUTHOR: ${{ github.event.pull_request.user.login }}
       DRAFT: ${{ github.event.pull_request.draft }}
       # 팀원 GitHub 아이디를 띄어쓰기로 구분해 적는다. 비워 두면 담당자만 지정된다
-      TEAM: ""
+      TEAM: "seunghee0321 seohyeonS2 minseongid"
 
     steps:
       - name: 작성자를 담당자로, 나머지 팀원을 리뷰어로 지정

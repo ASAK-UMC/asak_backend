@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: ko-KR
+tone_instructions: >-
+  쉬운 한국어로 짧게 쓰세요. 무엇이 문제인지, 언제 문제가 되는지, 어떻게 고치면 되는지 순서로 설명하세요.
+  팀원이 서버를 배우는 중이니 가장 간단한 해결책을 먼저 제안하세요.
+
+reviews:
+  profile: chill
+  # 승인은 사람 2명이 한다. AI가 대신 승인하지 않게 끈다
+  auto_approvals:
+    enabled: false
+  high_level_summary: true
+  collapse_walkthrough: true
+  poem: false
+
+  # 라벨과 리뷰어는 .github/workflows의 pr-label.yml, pr-assign.yml이 맡는다
+  suggested_labels: false
+  auto_apply_labels: false
+  suggested_reviewers: false
+  auto_assign_reviewers: false
+
+  path_filters:
+    - "!**/build/**"
+    - "!**/.gradle/**"
+    - "!**/*.jar"
+
+  path_instructions:
+    - path: "src/main/java/com/asak/domain/**/controller/**/*.java"
+      instructions: |
+        비즈니스 로직이 들어 있지 않은지, 응답을 ApiResponse로 감싸는지, 요청 DTO에 @Valid가 붙어 있는지 확인하세요.
+        URL은 /api/v1 + 복수형 명사 + 케밥케이스입니다. Entity를 그대로 응답하면 지적하세요.
+    - path: "src/main/java/com/asak/domain/**/service/**/*.java"
+      instructions: |
+        본인 데이터인지 확인하는지, 함께 성공해야 하는 변경을 한 트랜잭션으로 묶는지 확인하세요.
+        크레딧은 두 번 눌러도 한 번만 차감하고, 같은 보상을 두 번 주지 않아야 합니다.
+        열지 않은 레시피의 프롬프트 전체를 응답에 담지 않아야 합니다.
+        한 번이라도 공개한 레시피는 비공개여도 제목과 설명만 수정할 수 있습니다.
+        사용자가 확인하지 않은 결과 기록은 성공률에 넣지 않습니다.
+    - path: "src/main/java/com/asak/domain/**/{entity,repository}/**/*.java"
+      instructions: |
+        @Setter가 없는지, BaseTimeEntity를 상속하는지, 연관관계가 LAZY인지, 목록 조회에서 N+1이 생기지 않는지 확인하세요.
+    - path: "src/main/resources/db/migration/**/*.sql"
+      instructions: |
+        이미 적용한 Flyway 파일을 고치지 않았는지, 버전 번호가 겹치지 않는지, 엔티티와 컬럼이 맞는지 확인하세요.
+    - path: "src/main/resources/application*.yml"
+      instructions: |
+        비밀번호, 키, 토큰이 직접 적혀 있지 않은지 확인하세요. prod에서 Swagger가 열리면 안 됩니다.
+    - path: "src/test/java/**/*.java"
+      instructions: |
+        성공과 실패를 모두 확인하는지 보세요. 테스트 이름은 한국어로 무엇을 검증하는지 씁니다.
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - develop
+
+  tools:
+    gitleaks:
+      enabled: true
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - "CLAUDE.md"
+      - "docs/ARCHITECTURE.md"
